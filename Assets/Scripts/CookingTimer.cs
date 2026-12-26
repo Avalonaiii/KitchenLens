@@ -50,6 +50,19 @@ public class CookingTimer : MonoBehaviour
         }
 
     }
+    public void AdjustTime(int amount)
+    {
+        if (!isRunning) 
+        {
+            timeRemaining += amount;
+            if (timeRemaining < 0)
+            {
+                timeRemaining = 0;
+            }
+            initialTime = timeRemaining;
+            DisplayTime(timeRemaining);
+        }
+    }
     public void PauseTimer()
     {
         isRunning = false;
