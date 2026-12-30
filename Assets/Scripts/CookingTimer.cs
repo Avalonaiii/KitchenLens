@@ -9,9 +9,10 @@ public class CookingTimer : MonoBehaviour
     public bool isRunning = false;
     public TMP_Text timerText;
     private float initialTime;
-
+    private AudioSource alarmSound;
     void Start()
     {
+        alarmSound = GetComponent<AudioSource>();
         DisplayTime(timeRemaining);
         initialTime = timeRemaining;
        
@@ -28,10 +29,16 @@ public class CookingTimer : MonoBehaviour
             {
                 timeRemaining = 0;
                 isRunning = false;
+                timerText.color = Color.red;
+                alarmSound.Play();
             }
             DisplayTime(timeRemaining);
         }
 
+    }
+    public void DeleteTimer()
+    {
+        Destroy(transform.parent.gameObject);
     }
     void DisplayTime(float time)
     {
@@ -60,6 +67,8 @@ public class CookingTimer : MonoBehaviour
                 timeRemaining = 0;
             }
             initialTime = timeRemaining;
+            timerText.color = Color.white;
+            alarmSound.Stop();
             DisplayTime(timeRemaining);
         }
     }
@@ -71,6 +80,8 @@ public class CookingTimer : MonoBehaviour
     {
         isRunning = false;
         timeRemaining = initialTime;
+        timerText.color = Color.white;
+        alarmSound.Stop();
         DisplayTime(timeRemaining);
     }
 
